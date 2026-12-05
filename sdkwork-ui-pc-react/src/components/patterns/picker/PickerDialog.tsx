@@ -20,21 +20,29 @@ import {
 export type PickerDialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 /**
- * Definite height of the picker content box.
+ * The picker takes a fixed share of the viewport: 80% wide, 80% tall.
  *
- * `ModalContent` is a grid capped by `max-h`, so its height is *auto* unless a
- * variant sets one: a percentage/`h-full` anywhere inside then resolves against
- * auto and silently does nothing, and a long result list grows the dialog past
- * the cap until the footer (pager and confirm action) is clipped away.
+ * This is applied as an inline style rather than a utility class on purpose, for
+ * two reasons that both caused real defects here:
  *
- * The value is deliberately NOT parametrised by `size`. All sizes share the same
- * vertical budget, and the class must be one the design system actually emits:
- * Tailwind only generates utilities for classes present in this package's own
- * source, so a caller-supplied arbitrary value such as `h-[min(86vh,54rem)]`
- * produces no CSS at all — which is exactly how the member picker shipped with a
- * footer that could never be reached. `size` keeps controlling width only.
+ * 1. `size` already puts a width on the same element, and Tailwind emits both
+ *    width utilities in an order the caller cannot control, so a `w-[80vw]`
+ *    class would sometimes lose to the size variant.
+ * 2. `ModalContent` is capped by `max-h-[min(88vh,56rem)]`. A content height
+ *    above that cap is simply clipped, which is how the member picker's footer
+ *    (pager and confirm action) ended up unreachable: the box asked for 96vh
+ *    while its parent refused to grow past 88vh. Inline `maxHeight` replaces
+ *    that cap so the share stays honest at every viewport size.
+ *
+ * A definite height is still required: every percentage height inside resolves
+ * against it, and it is what makes the result list scroll instead of growing the
+ * dialog.
  */
-const PICKER_CONTENT_HEIGHT = 'h-[min(96vh,64rem)]';
+const PICKER_CONTENT_SIZE: React.CSSProperties = {
+  height: '80vh',
+  maxHeight: '80vh',
+  width: '80vw',
+};
 
 export type PickerDialogRegionSlotProps = PatternSlotProps<
   Omit<React.ComponentPropsWithoutRef<'div'>, 'children'>
@@ -137,10 +145,10 @@ const PickerDialog = React.forwardRef<HTMLDivElement, PickerDialogProps>(({
         {...mergePatternSlotProps<PatternSlotProps<Omit<ModalContentProps, 'align' | 'children' | 'size'>>>(
           {
             className:
-              cn(
-                'gap-0 overflow-hidden border-[color-mix(in_srgb,var(--sdk-color-border-default)_88%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--sdk-color-surface-panel)_98%,white_2%)_0%,color-mix(in_srgb,var(--sdk-color-surface-panel-muted)_90%,transparent)_100%)]',
-                PICKER_CONTENT_HEIGHT,
-              ),
+              'gap-0 overflow-hidden border-[color-mix(in_srgb,var(--sdk-color-border-default)_88%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--sdk-color-surface-panel)_98%,white_2%)_0%,color-mix(in_srgb,var(--sdk-color-surface-panel-muted)_90%,transparent)_100%)]',
+            // Viewport share wins over both the `size` width variant and the
+            // modal's own `max-h`, so the dialog is always 80% × 80%.
+            style: PICKER_CONTENT_SIZE,
             'data-sdk-region': 'picker-dialog-content',
             'data-slot': 'picker-dialog-content',
           },
