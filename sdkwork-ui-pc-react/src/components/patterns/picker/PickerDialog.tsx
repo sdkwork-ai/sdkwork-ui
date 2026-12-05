@@ -1,4 +1,4 @@
-﻿import * as React from 'react';
+import * as React from 'react';
 import { cn } from '../../../lib/utils';
 import {
   mergePatternSlotProps,
@@ -19,6 +19,23 @@ import {
 
 export type PickerDialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
+/**
+ * Definite height of the picker content box.
+ *
+ * `ModalContent` is a grid capped by `max-h`, so its height is *auto* unless a
+ * variant sets one: a percentage/`h-full` anywhere inside then resolves against
+ * auto and silently does nothing, and a long result list grows the dialog past
+ * the cap until the footer (pager and confirm action) is clipped away.
+ *
+ * The value is deliberately NOT parametrised by `size`. All sizes share the same
+ * vertical budget, and the class must be one the design system actually emits:
+ * Tailwind only generates utilities for classes present in this package's own
+ * source, so a caller-supplied arbitrary value such as `h-[min(86vh,54rem)]`
+ * produces no CSS at all — which is exactly how the member picker shipped with a
+ * footer that could never be reached. `size` keeps controlling width only.
+ */
+const PICKER_CONTENT_HEIGHT = 'h-[min(96vh,64rem)]';
+
 export type PickerDialogRegionSlotProps = PatternSlotProps<
   Omit<React.ComponentPropsWithoutRef<'div'>, 'children'>
 >;
@@ -33,7 +50,15 @@ export interface PickerDialogSlotProps {
   body?: PickerDialogRegionSlotProps;
   content?: PatternSlotProps<Omit<ModalContentProps, 'align' | 'children' | 'size'>>;
   filters?: PickerDialogRegionSlotProps;
-  footer?: PatternSlotProps<Omit<ModalFooterProps, 'children'>>;
+  /**
+   * Footer slot.
+   *
+   * A slot-supplied `children` replaces the default footer content, so a paged
+   * picker can put its pager and its selection summary in one pinned band
+   * instead of leaving the pager at the end of the scrolling body, where it
+   * falls below the fold whenever a page is full.
+   */
+  footer?: PatternSlotProps<ModalFooterProps>;
   header?: PatternSlotProps<Omit<ModalHeaderProps, 'children'>>;
   sidebar?: PickerDialogSidebarSlotProps;
   surface?: PickerDialogSurfaceSlotProps;
@@ -112,7 +137,10 @@ const PickerDialog = React.forwardRef<HTMLDivElement, PickerDialogProps>(({
         {...mergePatternSlotProps<PatternSlotProps<Omit<ModalContentProps, 'align' | 'children' | 'size'>>>(
           {
             className:
-              'gap-0 overflow-hidden border-[color-mix(in_srgb,var(--sdk-color-border-default)_88%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--sdk-color-surface-panel)_98%,white_2%)_0%,color-mix(in_srgb,var(--sdk-color-surface-panel-muted)_90%,transparent)_100%)]',
+              cn(
+                'gap-0 overflow-hidden border-[color-mix(in_srgb,var(--sdk-color-border-default)_88%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--sdk-color-surface-panel)_98%,white_2%)_0%,color-mix(in_srgb,var(--sdk-color-surface-panel-muted)_90%,transparent)_100%)]',
+                PICKER_CONTENT_HEIGHT,
+              ),
             'data-sdk-region': 'picker-dialog-content',
             'data-slot': 'picker-dialog-content',
           },
@@ -124,7 +152,14 @@ const PickerDialog = React.forwardRef<HTMLDivElement, PickerDialogProps>(({
           ref={ref}
           {...mergePatternSlotProps<PickerDialogSurfaceSlotProps>(
             {
-              className: cn('flex h-full min-h-0 min-w-0 flex-col overflow-hidden', className),
+              // No `h-full`/`max-h-full` here. `ModalContent` is a grid whose
+              // height is capped by `max-h`, not fixed, so a percentage height on
+              // this child resolves against an auto height: it silently does
+              // nothing and the surface grows to its content, pushing the footer
+              // (and its pager and confirm action) outside the clipped content
+              // box. The surface is instead a grid item that fills the single
+              // row, and the row is bounded by the content's `max-h`.
+              className: cn('flex min-h-0 min-w-0 flex-col overflow-hidden', className),
               'data-sdk-pattern': 'picker-dialog',
               'data-sdk-region': 'picker-dialog-surface',
               'data-slot': 'picker-dialog',
@@ -214,7 +249,7 @@ const PickerDialog = React.forwardRef<HTMLDivElement, PickerDialogProps>(({
 
           {footer ? (
             <ModalFooter
-              {...mergePatternSlotProps<PatternSlotProps<Omit<ModalFooterProps, 'children'>>>(
+              {...mergePatternSlotProps<PatternSlotProps<ModalFooterProps>>(
                 {
                   className:
                     'border-t-[color-mix(in_srgb,var(--sdk-color-border-default)_78%,transparent)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--sdk-color-surface-panel)_94%,white_4%)_0%,color-mix(in_srgb,var(--sdk-color-surface-panel-muted)_88%,transparent)_100%)] px-5 py-3.5 xl:px-6',
@@ -224,7 +259,9 @@ const PickerDialog = React.forwardRef<HTMLDivElement, PickerDialogProps>(({
                 slotProps?.footer,
               )}
             >
-              {footer}
+              {/* A slot-supplied `children` replaces the default footer
+                  content; the footer region itself stays mounted either way. */}
+              {slotProps?.footer?.children ?? footer}
             </ModalFooter>
           ) : null}
         </div>

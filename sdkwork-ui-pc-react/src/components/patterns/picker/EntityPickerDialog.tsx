@@ -1,4 +1,4 @@
-﻿import * as React from 'react';
+import * as React from 'react';
 import {
   mergePatternSlotProps,
   type PatternSlotProps,
@@ -272,6 +272,12 @@ function EntityPickerDialogInner<T = any>({
   return (
     <PickerDialog
       {...pickerProps}
+      // `onOpenChange` is destructured above (the footer's cancel action calls
+      // it directly), so it is NOT part of `pickerProps` and has to be
+      // forwarded explicitly. Without it Radix's Dialog.Root never receives the
+      // change handler, and the header close button — a Dialog.Close that only
+      // reports the request through `onOpenChange` — does nothing.
+      onOpenChange={onOpenChange}
       empty={!pickerProps.loading && !pickerProps.error && items.length === 0}
       footer={(
         <PickerSelectionFooter

@@ -1,4 +1,4 @@
-﻿import * as React from 'react';
+import * as React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EntityPickerDialog } from './EntityPickerDialog';
@@ -142,5 +142,32 @@ describe('EntityPickerDialog', () => {
     expect(screen.getByRole('button', { name: 'Asset B' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Asset C' })).toBeInTheDocument();
     expect(document.querySelector('[data-sdk-region="entity-picker-pagination"]')).toHaveAttribute('data-slot', 'entity-picker-dialog-pagination');
+  });
+
+  // Regression: the header close button is a Radix Dialog.Close, which closes
+  // the dialog only by reporting through the root's `onOpenChange`. The footer's
+  // cancel action calls `onOpenChange` directly, so it kept working even after
+  // this component stopped forwarding the handler to `PickerDialog` — the close
+  // button silently became a no-op. Cover the close button itself, not the
+  // footer.
+  it('closes through the header close button', () => {
+    const handleOpenChange = vi.fn();
+
+    render(
+      <EntityPickerDialog
+        items={sampleItems}
+        onOpenChange={handleOpenChange}
+        open
+        title="Choose assets"
+        renderItem={({ item }) => <div>{item.name}</div>}
+      />,
+    );
+
+    const closeButton = document.querySelector('[data-slot="modal-close"]');
+    expect(closeButton).not.toBeNull();
+
+    fireEvent.click(closeButton as HTMLElement);
+
+    expect(handleOpenChange).toHaveBeenCalledWith(false);
   });
 });
