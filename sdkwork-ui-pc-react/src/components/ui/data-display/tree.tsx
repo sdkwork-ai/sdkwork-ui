@@ -781,7 +781,7 @@ function Tree({
   selectedId,
   selectedIds,
   ...props
-}: TreeProps) {
+}: TreeProps): React.JSX.Element {
   const normalizedSelectedIds = selectedIds ?? (
     selectedId === undefined ? undefined : selectedId ? [selectedId] : []
   );

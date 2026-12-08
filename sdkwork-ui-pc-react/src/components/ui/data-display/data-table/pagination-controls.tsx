@@ -53,7 +53,7 @@ export function DataTablePaginationControls({
   paginationItems,
   pageSizeOptions,
   resolvedPageSize,
-}: DataTablePaginationControlsProps) {
+}: DataTablePaginationControlsProps): React.JSX.Element {
   return (
     <div className={dataTablePaginationLayoutClassName} data-sdk-region="data-table-pagination-controls" data-slot="data-table-pagination-controls">
       {hasPageSizeSelector ? (

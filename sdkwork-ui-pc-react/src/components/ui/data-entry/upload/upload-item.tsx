@@ -117,7 +117,7 @@ function renderMediaPreview(item: FileUploadItem, kind: FileUploadVariant, previ
   return null;
 }
 
-function UploadItem({ disabled = false, fallbackVariant, item, listType, onDownload, onRemove, onPreview, onRetry, previewUrl }: UploadItemProps) {
+function UploadItem({ disabled = false, fallbackVariant, item, listType, onDownload, onRemove, onPreview, onRetry, previewUrl }: UploadItemProps): React.JSX.Element {
   const kind = inferUploadItemKind(item, fallbackVariant);
   const Icon = getFileIcon(item, kind);
   const hasProgress = item.status === 'uploading' && typeof item.progress === 'number';

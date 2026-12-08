@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type PropsWithChildren } from 'react';
+﻿import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type PropsWithChildren, type ReactElement } from 'react';
 import {
   createSdkworkTheme,
   createThemeHostCssVariables,
@@ -51,7 +51,7 @@ export function SdkworkThemeProvider({
   overrides,
   themeColor = 'lobster',
   themeSelection: controlledThemeSelection,
-}: SdkworkThemeProviderProps) {
+}: SdkworkThemeProviderProps): ReactElement {
   const [uncontrolledThemeSelection, setUncontrolledThemeSelection] = useState<SdkworkThemeSelection>(defaultTheme);
   const [systemColorMode, setSystemColorMode] = useState<SdkworkColorMode>(() => resolveSystemColorMode());
   const themeSelection = controlledThemeSelection ?? uncontrolledThemeSelection;

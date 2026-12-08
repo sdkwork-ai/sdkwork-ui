@@ -104,7 +104,7 @@ export function Toaster({
   theme,
   toastOptions,
   ...props
-}: ToasterProps) {
+}: ToasterProps): ReactElement {
   const { colorMode } = useSdkworkTheme();
   return (
     <SonnerToaster
@@ -121,7 +121,7 @@ export function Toaster({
   );
 }
 
-export function SdkworkToaster(props: SdkworkToasterProps) {
+export function SdkworkToaster(props: SdkworkToasterProps): ReactElement {
   return (
     <Toaster
       data-sdk-ui="sdkwork-toaster"

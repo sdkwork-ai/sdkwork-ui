@@ -1,4 +1,5 @@
-﻿import { FileUpload } from './file-upload';
+﻿import type { ReactElement } from 'react';
+import { FileUpload } from './file-upload';
 import type { SpecializedUploadProps } from './upload-types';
 import { getUploadVariantDefaults } from './upload-utils';
 
@@ -7,25 +8,25 @@ export type VideoUploadProps = SpecializedUploadProps;
 export type AudioUploadProps = SpecializedUploadProps;
 export type DocumentUploadProps = SpecializedUploadProps;
 
-function ImageUpload({ accept, listType, ...props }: ImageUploadProps) {
+function ImageUpload({ accept, listType, ...props }: ImageUploadProps): ReactElement {
   const defaults = getUploadVariantDefaults('image');
 
   return <FileUpload accept={accept ?? defaults.accept} data-sdk-ui="image-upload" data-slot="image-upload" listType={listType ?? defaults.listType} variant="image" {...props} />;
 }
 
-function VideoUpload({ accept, listType, ...props }: VideoUploadProps) {
+function VideoUpload({ accept, listType, ...props }: VideoUploadProps): ReactElement {
   const defaults = getUploadVariantDefaults('video');
 
   return <FileUpload accept={accept ?? defaults.accept} data-sdk-ui="video-upload" data-slot="video-upload" listType={listType ?? defaults.listType} variant="video" {...props} />;
 }
 
-function AudioUpload({ accept, listType, ...props }: AudioUploadProps) {
+function AudioUpload({ accept, listType, ...props }: AudioUploadProps): ReactElement {
   const defaults = getUploadVariantDefaults('audio');
 
   return <FileUpload accept={accept ?? defaults.accept} data-sdk-ui="audio-upload" data-slot="audio-upload" listType={listType ?? defaults.listType} variant="audio" {...props} />;
 }
 
-function DocumentUpload({ accept, listType, ...props }: DocumentUploadProps) {
+function DocumentUpload({ accept, listType, ...props }: DocumentUploadProps): ReactElement {
   const defaults = getUploadVariantDefaults('document');
 
   return <FileUpload accept={accept ?? defaults.accept} data-sdk-ui="document-upload" data-slot="document-upload" listType={listType ?? defaults.listType} variant="document" {...props} />;

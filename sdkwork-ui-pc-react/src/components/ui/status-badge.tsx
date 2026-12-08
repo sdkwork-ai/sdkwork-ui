@@ -61,7 +61,7 @@ function StatusBadge({
   status,
   variant,
   ...props
-}: StatusBadgeProps) {
+}: StatusBadgeProps): React.JSX.Element {
   const resolvedVariant = resolveStatusVariant(status, variant);
   const Icon = statusIconMap[resolvedVariant];
 

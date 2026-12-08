@@ -61,7 +61,7 @@ export function DataTableHeaderCell<T>({
   column,
   sortColumn,
   stickyHeader = false,
-}: DataTableHeaderCellProps<T>) {
+}: DataTableHeaderCellProps<T>): React.JSX.Element {
   const sortState = sortColumn?.getIsSorted() ?? false;
   const canSort = !!sortColumn?.getCanSort();
 

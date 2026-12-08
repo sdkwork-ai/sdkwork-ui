@@ -27,7 +27,7 @@ function StatCard({
   label,
   value,
   ...props
-}: StatCardProps) {
+}: StatCardProps): React.JSX.Element {
   return (
     <Card
       className={cn('h-full', className)}

@@ -3,6 +3,7 @@
   useContext,
   useMemo,
   type PropsWithChildren,
+  type ReactElement,
 } from "react";
 import {
   SdkworkThemeProvider,
@@ -207,7 +208,7 @@ export function SdkworkShellBridgeProvider({
   messages,
   overrides,
   value,
-}: SdkworkShellBridgeProviderProps) {
+}: SdkworkShellBridgeProviderProps): ReactElement {
   const inheritedBridge = useContext(SdkworkShellBridgeContext);
   const locale = value?.locale ?? inheritedBridge.locale;
   const defaultFormatters = useMemo(

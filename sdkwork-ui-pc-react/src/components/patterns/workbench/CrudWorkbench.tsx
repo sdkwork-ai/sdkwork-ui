@@ -41,7 +41,7 @@ export function CrudWorkbench<T>({
   slotProps,
   table,
   ...props
-}: CrudWorkbenchProps<T>) {
+}: CrudWorkbenchProps<T>): React.JSX.Element {
   const {
     className: tableClassName,
     description: tableDescription,

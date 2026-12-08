@@ -228,7 +228,7 @@ export function ConfirmDialog({
   open,
   title,
   tone = 'default',
-}: ConfirmDialogProps) {
+}: ConfirmDialogProps): React.JSX.Element {
   const confirmVariant = tone === 'danger' ? 'danger' : 'primary';
 
   return (

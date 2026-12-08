@@ -22,10 +22,11 @@ export type CommandSeparatorProps = React.ComponentPropsWithoutRef<typeof Comman
 export type CommandItemProps = React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>;
 export type CommandShortcutProps = React.HTMLAttributes<HTMLSpanElement>;
 
-const Command = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive>,
-  CommandProps
->(({ className, ...props }, ref) => (
+export type CommandElement = React.ElementRef<typeof CommandPrimitive>;
+
+const Command: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandProps> & React.RefAttributes<CommandElement>
+> = React.forwardRef<CommandElement, CommandProps>(({ className, ...props }, ref) => (
   <CommandPrimitive
     ref={ref}
     className={cn(
@@ -40,7 +41,7 @@ const Command = React.forwardRef<
 
 Command.displayName = 'Command';
 
-function CommandDialog({ children, slotProps, ...props }: CommandDialogProps) {
+function CommandDialog({ children, slotProps, ...props }: CommandDialogProps): React.JSX.Element {
   return (
     <Dialog {...props}>
       <DialogContent
@@ -69,10 +70,11 @@ function CommandDialog({ children, slotProps, ...props }: CommandDialogProps) {
   );
 }
 
-const CommandInput = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Input>,
-  CommandInputProps
->(({ className, ...props }, ref) => (
+export type CommandInputElement = React.ElementRef<typeof CommandPrimitive.Input>;
+
+const CommandInput: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandInputProps> & React.RefAttributes<CommandInputElement>
+> = React.forwardRef<CommandInputElement, CommandInputProps>(({ className, ...props }, ref) => (
   <div
     className="flex items-center gap-3 border-b border-[var(--sdk-color-border-default)] px-4 py-3"
     cmdk-input-wrapper=""
@@ -95,10 +97,11 @@ const CommandInput = React.forwardRef<
 
 CommandInput.displayName = 'CommandInput';
 
-const CommandList = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.List>,
-  CommandListProps
->(({ className, ...props }, ref) => (
+export type CommandListElement = React.ElementRef<typeof CommandPrimitive.List>;
+
+const CommandList: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandListProps> & React.RefAttributes<CommandListElement>
+> = React.forwardRef<CommandListElement, CommandListProps>(({ className, ...props }, ref) => (
   <CommandPrimitive.List
     ref={ref}
     className={cn('max-h-[24rem] overflow-y-auto overflow-x-hidden p-2', className)}
@@ -110,10 +113,11 @@ const CommandList = React.forwardRef<
 
 CommandList.displayName = 'CommandList';
 
-const CommandEmpty = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Empty>,
-  CommandEmptyProps
->(({ className, ...props }, ref) => (
+export type CommandEmptyElement = React.ElementRef<typeof CommandPrimitive.Empty>;
+
+const CommandEmpty: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandEmptyProps> & React.RefAttributes<CommandEmptyElement>
+> = React.forwardRef<CommandEmptyElement, CommandEmptyProps>(({ className, ...props }, ref) => (
   <CommandPrimitive.Empty
     ref={ref}
     className={cn('py-8 text-center text-sm text-[var(--sdk-color-text-secondary)]', className)}
@@ -125,10 +129,11 @@ const CommandEmpty = React.forwardRef<
 
 CommandEmpty.displayName = 'CommandEmpty';
 
-const CommandGroup = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Group>,
-  CommandGroupProps
->(({ className, ...props }, ref) => (
+export type CommandGroupElement = React.ElementRef<typeof CommandPrimitive.Group>;
+
+const CommandGroup: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandGroupProps> & React.RefAttributes<CommandGroupElement>
+> = React.forwardRef<CommandGroupElement, CommandGroupProps>(({ className, ...props }, ref) => (
   <CommandPrimitive.Group
     ref={ref}
     className={cn('overflow-hidden p-1 text-[var(--sdk-color-text-primary)]', className)}
@@ -140,10 +145,11 @@ const CommandGroup = React.forwardRef<
 
 CommandGroup.displayName = 'CommandGroup';
 
-const CommandSeparator = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Separator>,
-  CommandSeparatorProps
->(({ className, ...props }, ref) => (
+export type CommandSeparatorElement = React.ElementRef<typeof CommandPrimitive.Separator>;
+
+const CommandSeparator: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandSeparatorProps> & React.RefAttributes<CommandSeparatorElement>
+> = React.forwardRef<CommandSeparatorElement, CommandSeparatorProps>(({ className, ...props }, ref) => (
   <CommandPrimitive.Separator
     ref={ref}
     className={cn('-mx-1 my-2 h-px bg-[var(--sdk-color-border-default)]', className)}
@@ -155,10 +161,11 @@ const CommandSeparator = React.forwardRef<
 
 CommandSeparator.displayName = 'CommandSeparator';
 
-const CommandItem = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Item>,
-  CommandItemProps
->(({ className, ...props }, ref) => (
+export type CommandItemElement = React.ElementRef<typeof CommandPrimitive.Item>;
+
+const CommandItem: React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<CommandItemProps> & React.RefAttributes<CommandItemElement>
+> = React.forwardRef<CommandItemElement, CommandItemProps>(({ className, ...props }, ref) => (
   <CommandPrimitive.Item
     ref={ref}
     className={cn(

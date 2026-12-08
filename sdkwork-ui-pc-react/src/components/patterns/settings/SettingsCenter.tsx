@@ -210,7 +210,7 @@ export const SettingsCenter = React.forwardRef<HTMLDivElement, SettingsCenterPro
   );
 });
 
-export function DirtyStateBar({ className, sticky = true, ...props }: DirtyStateBarProps) {
+export function DirtyStateBar({ className, sticky = true, ...props }: DirtyStateBarProps): React.JSX.Element {
   return (
     <InlineAlert
       className={cn(sticky ? 'sticky bottom-0 z-10' : null, className)}

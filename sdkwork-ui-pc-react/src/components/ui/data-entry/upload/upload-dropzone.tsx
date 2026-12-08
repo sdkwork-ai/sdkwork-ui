@@ -49,7 +49,7 @@ function UploadDropzone({
   onPaste,
   title,
   variant,
-}: UploadDropzoneProps) {
+}: UploadDropzoneProps): React.JSX.Element {
   const Icon = getDropzoneIcon(variant);
 
   return (

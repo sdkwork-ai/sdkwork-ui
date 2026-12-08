@@ -110,7 +110,7 @@ export function SearchCommandPalette({
   slotProps,
   title = 'Search command palette',
   ...props
-}: SearchCommandPaletteProps) {
+}: SearchCommandPaletteProps): React.JSX.Element {
   return (
     <CommandDialog
       onOpenChange={onOpenChange}

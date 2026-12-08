@@ -28,7 +28,7 @@ export function RestartRequiredNotice({
   sticky = false,
   title = 'Restart required',
   ...props
-}: RestartRequiredNoticeProps) {
+}: RestartRequiredNoticeProps): React.JSX.Element {
   const resolvedActions =
     actions ??
     (onDismiss || onRestart ? (
