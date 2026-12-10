@@ -1,8 +1,8 @@
-﻿import type { CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 
 export type SdkworkColorMode = 'light' | 'dark';
 export type SdkworkThemePreset = 'sdkwork';
-export type SdkworkThemeColor = 'green-tech' | 'lobster' | 'rose' | 'tech-blue' | 'violet' | 'zinc';
+export type SdkworkThemeColor = 'green-tech' | 'lobster' | 'orange' | 'rose' | 'tech-blue' | 'violet' | 'zinc';
 
 export interface SdkworkTheme {
   colorMode: SdkworkColorMode;
@@ -268,6 +268,35 @@ const SDKWORK_THEME_COLOR_CONFIGS: Record<
       800: '#9f1239',
       900: '#881337',
       950: '#4c0519',
+    },
+  },
+  orange: {
+    brand: {
+      dark: {
+        accent: '#fbbf24',
+        primary: '#f97316',
+        primaryHover: '#ea580c',
+        primarySoft: 'rgba(249, 115, 22, 0.18)',
+      },
+      light: {
+        accent: '#f59e0b',
+        primary: '#ea580c',
+        primaryHover: '#c2410c',
+        primarySoft: 'rgba(234, 88, 12, 0.12)',
+      },
+    },
+    palette: {
+      50: '#fff7ed',
+      100: '#ffedd5',
+      200: '#fed7aa',
+      300: '#fdba74',
+      400: '#fb923c',
+      500: '#f97316',
+      600: '#ea580c',
+      700: '#c2410c',
+      800: '#9a3412',
+      900: '#7c2d12',
+      950: '#431407',
     },
   },
   'tech-blue': {

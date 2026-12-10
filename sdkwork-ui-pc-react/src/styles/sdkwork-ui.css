@@ -194,6 +194,20 @@
   --theme-primary-950: #4c0519;
 }
 
+[data-theme="orange"] {
+  --theme-primary-50: #fff7ed;
+  --theme-primary-100: #ffedd5;
+  --theme-primary-200: #fed7aa;
+  --theme-primary-300: #fdba74;
+  --theme-primary-400: #fb923c;
+  --theme-primary-500: #f97316;
+  --theme-primary-600: #ea580c;
+  --theme-primary-700: #c2410c;
+  --theme-primary-800: #9a3412;
+  --theme-primary-900: #7c2d12;
+  --theme-primary-950: #431407;
+}
+
 .dark {
   --scrollbar-track: color-mix(in srgb, var(--theme-primary-800) 16%, transparent);
   --scrollbar-thumb: color-mix(in srgb, var(--theme-primary-400) 26%, #71717a 74%);

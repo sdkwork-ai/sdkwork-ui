@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   SDKWORK_DARK_THEME,
   SDKWORK_LIGHT_THEME,
@@ -48,6 +48,24 @@ describe('sdkwork theme', () => {
     });
 
     expect(theme.brand.primary).toBe(SDKWORK_DARK_THEME.brand.primary);
+  });
+
+  it('supports the orange SDKWORK accent for the warm commerce variant', () => {
+    const dark = createSdkworkTheme({
+      preset: 'sdkwork',
+      colorMode: 'dark',
+      themeColor: 'orange',
+    });
+    const light = createSdkworkTheme({
+      preset: 'sdkwork',
+      colorMode: 'light',
+      themeColor: 'orange',
+    });
+
+    expect(dark.brand.primary).toBe('#f97316');
+    expect(light.brand.primary).toBe('#ea580c');
+    expect(light.brand.primaryHover).toBe('#c2410c');
+    expect(dark.surface.canvas).toBe(SDKWORK_DARK_THEME.surface.canvas);
   });
 
   it('supports SDKWORK preset with deep token overrides', () => {
