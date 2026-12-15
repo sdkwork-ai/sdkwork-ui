@@ -1,4 +1,4 @@
-﻿import * as React from 'react';
+import * as React from 'react';
 import { cn } from '../../../lib/utils';
 
 export interface SegmentedControlOption {
@@ -10,7 +10,7 @@ export interface SegmentedControlOption {
 
 export type SegmentedControlValueChangeHandler = (value: string) => void;
 
-export interface SegmentedControlProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SegmentedControlProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   fullWidth?: boolean;
   onValueChange: SegmentedControlValueChangeHandler;
   options: SegmentedControlOption[];
@@ -57,6 +57,7 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
 
         return (
           <button
+            aria-current={active ? true : undefined}
             aria-pressed={active}
             className={cn(
               'inline-flex items-center justify-center gap-2 rounded-[var(--sdk-radius-field)] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
@@ -68,7 +69,7 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
             )}
             disabled={option.disabled}
             key={option.value}
-            onClick={() => onValueChange(option.value)}
+            onClick={active ? undefined : () => onValueChange(option.value)}
             data-slot="segmented-control-option"
             type="button"
           >
