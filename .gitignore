@@ -69,6 +69,8 @@ Thumbs.db
 # Added by repo-commit task 2026-09-25; targeted rules only, compliant with check-gitignore-standard
 sdkwork-ui-pc-react/src/**/*.js
 sdkwork-ui-pc-react/src/**/*.d.ts
+sdkwork-ui-mobile-react/src/**/*.js
+sdkwork-ui-mobile-react/src/**/*.d.ts
 
 # ---- auto-audited: local artifacts that must never be committed ----
 *.key
