@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import type { LucideIcon } from "lucide-react";
 import { ChevronLeft } from "lucide-react";
 
@@ -15,7 +16,7 @@ export function CapabilityUnavailablePage({
   message,
   onBack,
   title,
-}: CapabilityUnavailablePageProps) {
+}: CapabilityUnavailablePageProps) : JSX.Element {
   return (
     <div className="flex h-full flex-col bg-bg-color">
       <header className="flex h-[56px] shrink-0 items-center border-b border-border-color px-1 pt-safe">
