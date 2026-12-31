@@ -1,0 +1,15 @@
+packages:
+  - "sdkwork-ui-pc-react"
+  - "sdkwork-ui-mobile-react"
+  - "../sdkwork-iam/apps/sdkwork-iam-common/packages/sdkwork-iam-credential-entry"
+  - "../sdkwork-iam/sdks/sdkwork-iam-app-sdk/sdkwork-iam-app-sdk-typescript"
+  - "../sdkwork-sdk-commons/sdkwork-sdk-common-typescript"
+  - "../sdkwork-utils/packages/sdkwork-utils-typescript"
+
+allowBuilds:
+  esbuild: true
+
+catalog:
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  "@testing-library/dom": 10.4.1
