@@ -1,6 +1,6 @@
 {
   "name": "@sdkwork/ui-pc-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SDKWORK shared PC React UI framework built on shadcn-style primitives and desktop application patterns.",
   "type": "module",
   "packageManager": "pnpm@10.33.0",
@@ -114,7 +114,7 @@
     "./styles.css": "./dist/sdkwork-ui.css"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node ./scripts/prune-internal-dist.mjs",
     "docs:catalog": "node scripts/run-docs-catalog.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
