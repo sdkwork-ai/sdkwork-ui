@@ -17,7 +17,7 @@
     "identifiers": {
       "packageName": null,
       "bundleId": null,
-      "desktopAppId": "com.sdkwork.sdkwork.ui.pc.react.desktop",
+      "desktopAppId": "com.sdkwork.ui.pc",
       "containerImage": "registry.sdkwork.com/apps/sdkwork-ui-pc-react"
     }
   },
