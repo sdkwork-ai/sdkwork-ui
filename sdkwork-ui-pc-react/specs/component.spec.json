@@ -4,7 +4,7 @@
   "component": {
     "name": "@sdkwork/ui-pc-react",
     "displayName": "SDKWork UI PC React",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "type": "react-app",
     "root": "sdkwork-ui/sdkwork-ui-pc-react",
     "domain": "platform",

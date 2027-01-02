@@ -1,6 +1,6 @@
 {
   "name": "@sdkwork/ui-pc-react",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "SDKWORK shared PC React UI framework built on shadcn-style primitives and desktop application patterns.",
   "type": "module",
   "packageManager": "pnpm@10.33.0",

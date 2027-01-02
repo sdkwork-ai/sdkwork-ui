@@ -466,11 +466,11 @@ The current implementation covers the highest-frequency shared controls first, i
 The framework site lives in [`docs`](./docs) and is built with VitePress.
 
 <!-- sdkwork-component-docs:start -->
-<!-- sdkwork-component-docs:hash=3385f86464c14259 -->
+<!-- sdkwork-component-docs:hash=8c1f6c34d2edd60b -->
 ## Package Metadata
 
 - Package: `@sdkwork/ui-pc-react`
-- Version: `0.1.1`
+- Version: `0.1.2`
 - Description: SDKWORK shared PC React UI framework built on shadcn-style primitives and desktop application patterns.
 - Install: `npm install @sdkwork/ui-pc-react`
 - Peer dependencies: `react`: `>=18.0.0 <20.0.0`; `react-dom`: `>=18.0.0 <20.0.0`; `react-hook-form`: `>=7.0.0 <8.0.0`
