@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "kind": "sdkwork.component.spec",
   "component": {
-    "name": "sdkwork-ui-pc-react",
+    "name": "@sdkwork/ui-pc-react",
     "displayName": "SDKWork UI PC React",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "type": "react-app",
     "root": "sdkwork-ui/sdkwork-ui-pc-react",
     "domain": "platform",
